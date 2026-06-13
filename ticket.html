@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Golden Ticket | Date-Mai-My-Dear</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container-luxury">
+
+```
+<!-- Header -->
+
+<div class="text-center mb-6">
+
+    <div class="monogram-title">
+        M ♥ P
+    </div>
+
+    <div class="monogram-sub">
+        DATE-MAI-MY-DEAR
+    </div>
+
+</div>
+
+<!-- Golden Ticket -->
+
+<div class="ticket-container">
+
+    <div
+        id="goldenTicket"
+        class="golden-ticket">
+
+        <!-- Stamp -->
+
+        <div
+            style="
+            position:absolute;
+            top:30px;
+            right:30px;
+            border:1px solid rgba(212,175,55,.4);
+            padding:8px 12px;
+            border-radius:12px;
+            color:#D4AF37;
+            font-size:10px;
+            letter-spacing:2px;
+            transform:rotate(12deg);
+            ">
+
+            EXCLUSIVE<br>
+            INVITATION
+
+        </div>
+
+        <!-- Header -->
+
+        <div class="ticket-header">
+
+            <div class="ticket-monogram">
+                M ♥ P
+            </div>
+
+            <div class="ticket-title">
+                PRIVATE DATE PASS
+            </div>
+
+            <div class="ticket-main-title">
+                DATE WITH MY DEAR
+            </div>
+
+        </div>
+
+        <!-- Date -->
+
+        <div class="ticket-section">
+
+            <div class="ticket-label">
+                DATE
+            </div>
+
+            <div
+                id="ticketDate"
+                class="ticket-value">
+
+                25 December 2026
+
+            </div>
+
+        </div>
+
+        <!-- Experience -->
+
+        <div class="ticket-section">
+
+            <div class="ticket-label">
+                DINING EXPERIENCE
+            </div>
+
+            <div
+                id="ticketFood"
+                class="ticket-value">
+
+                Premium Omakase
+
+            </div>
+
+        </div>
+
+        <!-- Restaurant -->
+
+        <div class="ticket-section">
+
+            <div class="ticket-label">
+                DESTINATION
+            </div>
+
+            <div
+                id="ticketRestaurant"
+                class="ticket-value">
+
+                Sushi Masato
+
+            </div>
+
+        </div>
+
+        <!-- URL -->
+
+        <div class="ticket-section">
+
+            <div class="ticket-label">
+                RESTAURANT LINK
+            </div>
+
+            <div
+                id="ticketRestaurantUrl"
+                style="
+                margin-top:8px;
+                word-break:break-word;
+                font-size:12px;
+                color:#ddd;
+                ">
+
+                -
+
+            </div>
+
+        </div>
+
+        <!-- Coupon -->
+
+        <div class="ticket-section">
+
+            <div class="ticket-label">
+                SPECIAL PRIVILEGE
+            </div>
+
+            <div
+                id="ticketCoupon"
+                class="ticket-value">
+
+                VIP Pickup Service 🚗
+
+            </div>
+
+        </div>
+
+        <!-- QR -->
+
+        <div class="ticket-section">
+
+            <div class="ticket-label">
+                SCAN FOR DETAILS
+            </div>
+
+            <div
+                class="qr-wrapper">
+
+                <div id="ticketQr"></div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+
+        <div class="ticket-footer">
+
+            <div
+                id="ticketId"
+                class="ticket-id">
+
+                DMD-2026-1234
+
+            </div>
+
+            <div
+                id="ticketCreated"
+                style="
+                margin-top:8px;
+                font-size:12px;
+                color:#bbb;
+                ">
+
+                Created Today
+
+            </div>
+
+            <div
+                style="
+                margin-top:20px;
+                color:#D4AF37;
+                font-size:18px;
+                ">
+
+                See You Soon ❤️
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Buttons -->
+
+<button
+    onclick="saveTicket()"
+    class="save-ticket-btn">
+
+    📸 Save To Instagram Story
+
+</button>
+
+<button
+    onclick="window.location.href='index.html'"
+    class="btn btn-outline">
+
+    ← Start Again
+
+</button>
+```
+
+</div>
+
+<script>
+
+/* ===============================
+   LOAD DATA
+================================ */
+
+const state =
+JSON.parse(
+localStorage.getItem(
+'dateMaiMyDear'
+)
+) || {};
+
+/* ===============================
+   FILL TICKET
+================================ */
+
+document.getElementById(
+'ticketDate'
+).innerText =
+state.selectedDate || '-';
+
+document.getElementById(
+'ticketFood'
+).innerText =
+state.foodCategory || '-';
+
+document.getElementById(
+'ticketRestaurant'
+).innerText =
+state.restaurantName || '-';
+
+document.getElementById(
+'ticketRestaurantUrl'
+).innerText =
+state.restaurantUrl || '-';
+
+document.getElementById(
+'ticketCoupon'
+).innerText =
+state.coupon || '-';
+
+document.getElementById(
+'ticketId'
+).innerText =
+state.ticketId || '-';
+
+document.getElementById(
+'ticketCreated'
+).innerText =
+state.createdAt || '-';
+
+/* ===============================
+   QR CODE
+================================ */
+
+const qrText =
+
+`DATE WITH MY DEAR
+
+Date:
+${state.selectedDate}
+
+Food:
+${state.foodCategory}
+
+Restaurant:
+${state.restaurantName}
+
+Link:
+${state.restaurantUrl}
+
+Coupon:
+${state.coupon}
+
+Ticket:
+${state.ticketId}
+`;
+
+new QRCode(
+document.getElementById(
+'ticketQr'
+),
+{
+text: qrText,
+width: 120,
+height: 120
+}
+);
+
+/* ===============================
+   SAVE IMAGE
+================================ */
+
+async function saveTicket(){
+
+const ticket =
+document.getElementById(
+'goldenTicket'
+);
+
+const canvas =
+await html2canvas(
+ticket,
+{
+scale:3,
+backgroundColor:null,
+useCORS:true
+}
+);
+
+const image =
+canvas.toDataURL(
+'image/png'
+);
+
+const link =
+document.createElement(
+'a'
+);
+
+link.href = image;
+
+link.download =
+'date-with-my-dear-story.png';
+
+link.click();
+
+}
+
+</script>
+
+</body>
+</html>
