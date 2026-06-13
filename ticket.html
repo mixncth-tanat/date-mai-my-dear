@@ -1,399 +1,207 @@
-<!DOCTYPE html>
-
-<html lang="th">
-<head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Golden Ticket | Date-Mai-My-Dear</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-<link rel="stylesheet" href="css/style.css">
-
-</head>
-
-<body>
-
-<div class="container-luxury">
-
-```
-<!-- Header -->
-
-<div class="text-center mb-6">
-
-    <div class="monogram-title">
-        M ♥ P
-    </div>
-
-    <div class="monogram-sub">
-        DATE-MAI-MY-DEAR
-    </div>
-
-</div>
-
-<!-- Golden Ticket -->
-
-<div class="ticket-container">
-
-    <div
-        id="goldenTicket"
-        class="golden-ticket">
-
-        <!-- Stamp -->
-
-        <div
-            style="
-            position:absolute;
-            top:30px;
-            right:30px;
-            border:1px solid rgba(212,175,55,.4);
-            padding:8px 12px;
-            border-radius:12px;
-            color:#D4AF37;
-            font-size:10px;
-            letter-spacing:2px;
-            transform:rotate(12deg);
-            ">
-
-            EXCLUSIVE<br>
-            INVITATION
-
-        </div>
-
-        <!-- Header -->
-
-        <div class="ticket-header">
-
-            <div class="ticket-monogram">
-                M ♥ P
-            </div>
-
-            <div class="ticket-title">
-                PRIVATE DATE PASS
-            </div>
-
-            <div class="ticket-main-title">
-                DATE WITH MY DEAR
-            </div>
-
-        </div>
-
-        <!-- Date -->
-
-        <div class="ticket-section">
-
-            <div class="ticket-label">
-                DATE
-            </div>
-
-            <div
-                id="ticketDate"
-                class="ticket-value">
-
-                25 December 2026
-
-            </div>
-
-        </div>
-
-        <!-- Experience -->
-
-        <div class="ticket-section">
-
-            <div class="ticket-label">
-                DINING EXPERIENCE
-            </div>
-
-            <div
-                id="ticketFood"
-                class="ticket-value">
-
-                Premium Omakase
-
-            </div>
-
-        </div>
-
-        <!-- Restaurant -->
-
-        <div class="ticket-section">
-
-            <div class="ticket-label">
-                DESTINATION
-            </div>
-
-            <div
-                id="ticketRestaurant"
-                class="ticket-value">
-
-                Sushi Masato
-
-            </div>
-
-        </div>
-
-        <!-- URL -->
-
-        <div class="ticket-section">
-
-            <div class="ticket-label">
-                RESTAURANT LINK
-            </div>
-
-            <div
-                id="ticketRestaurantUrl"
-                style="
-                margin-top:8px;
-                word-break:break-word;
-                font-size:12px;
-                color:#ddd;
-                ">
-
-                -
-
-            </div>
-
-        </div>
-
-        <!-- Coupon -->
-
-        <div class="ticket-section">
-
-            <div class="ticket-label">
-                SPECIAL PRIVILEGE
-            </div>
-
-            <div
-                id="ticketCoupon"
-                class="ticket-value">
-
-                VIP Pickup Service 🚗
-
-            </div>
-
-        </div>
-
-        <!-- QR -->
-
-        <div class="ticket-section">
-
-            <div class="ticket-label">
-                SCAN FOR DETAILS
-            </div>
-
-            <div
-                class="qr-wrapper">
-
-                <div id="ticketQr"></div>
-
-            </div>
-
-        </div>
-
-        <!-- Footer -->
-
-        <div class="ticket-footer">
-
-            <div
-                id="ticketId"
-                class="ticket-id">
-
-                DMD-2026-1234
-
-            </div>
-
-            <div
-                id="ticketCreated"
-                style="
-                margin-top:8px;
-                font-size:12px;
-                color:#bbb;
-                ">
-
-                Created Today
-
-            </div>
-
-            <div
-                style="
-                margin-top:20px;
-                color:#D4AF37;
-                font-size:18px;
-                ">
-
-                See You Soon ❤️
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Buttons -->
-
-<button
-    onclick="saveTicket()"
-    class="save-ticket-btn">
-
-    📸 Save To Instagram Story
-
-</button>
-
-<button
-    onclick="window.location.href='index.html'"
-    class="btn btn-outline">
-
-    ← Start Again
-
-</button>
-```
-
-</div>
-
-<script>
-
-/* ===============================
-   LOAD DATA
-================================ */
-
-const state =
-JSON.parse(
-localStorage.getItem(
-'dateMaiMyDear'
-)
-) || {};
-
-/* ===============================
-   FILL TICKET
-================================ */
-
-document.getElementById(
-'ticketDate'
-).innerText =
-state.selectedDate || '-';
-
-document.getElementById(
-'ticketFood'
-).innerText =
-state.foodCategory || '-';
-
-document.getElementById(
-'ticketRestaurant'
-).innerText =
-state.restaurantName || '-';
-
-document.getElementById(
-'ticketRestaurantUrl'
-).innerText =
-state.restaurantUrl || '-';
-
-document.getElementById(
-'ticketCoupon'
-).innerText =
-state.coupon || '-';
-
-document.getElementById(
-'ticketId'
-).innerText =
-state.ticketId || '-';
-
-document.getElementById(
-'ticketCreated'
-).innerText =
-state.createdAt || '-';
-
-/* ===============================
-   QR CODE
-================================ */
-
-const qrText =
-
-`DATE WITH MY DEAR
-
-Date:
-${state.selectedDate}
-
-Food:
-${state.foodCategory}
-
-Restaurant:
-${state.restaurantName}
-
-Link:
-${state.restaurantUrl}
-
-Coupon:
-${state.coupon}
-
-Ticket:
-${state.ticketId}
-`;
-
-new QRCode(
-document.getElementById(
-'ticketQr'
-),
-{
-text: qrText,
-width: 120,
-height: 120
-}
-);
-
-/* ===============================
-   SAVE IMAGE
-================================ */
-
-async function saveTicket(){
-
-const ticket =
-document.getElementById(
-'goldenTicket'
-);
-
-const canvas =
-await html2canvas(
-ticket,
-{
-scale:3,
-backgroundColor:null,
-useCORS:true
-}
-);
-
-const image =
-canvas.toDataURL(
-'image/png'
-);
-
-const link =
-document.createElement(
-'a'
-);
-
-link.href = image;
-
-link.download =
-'date-with-my-dear-story.png';
-
-link.click();
-
+/* =======================================================
+DATE-MAI-MY-DEAR (app.js) - Fixed & Cleaned
+======================================================= */
+
+const STORAGE_KEY = "dateMaiMyDear";
+
+const state = {
+    accepted: false,
+    selectedDate: "",
+    foodCategory: "",
+    restaurantName: "",
+    restaurantUrl: "",
+    coupon: "",
+    ticketId: "",
+    createdAt: ""
+};
+
+function loadState() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    try {
+        const parsed = JSON.parse(saved);
+        Object.assign(state, parsed);
+    } catch (error) {
+        console.error(error);
+    }
 }
 
-</script>
+function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
 
-</body>
-</html>
+/* =======================================================
+STEP MANAGEMENT
+======================================================= */
+let currentStep = 1;
+
+function showStep(step) {
+    currentStep = step;
+    
+    // ซ่อนทุกสเต็ปก่อน
+    document.querySelectorAll(".wizard-step").forEach(el => {
+        el.classList.add("hidden-step");
+        el.style.display = "none";
+    });
+
+    // แสดงสเต็ปที่เลือก
+    const target = document.getElementById(`step${step}`);
+    if (target) {
+        target.classList.remove("hidden-step");
+        target.style.display = "block";
+        
+        // ยิงอนิเมชันให้การ์ดค่อยๆ เด้งมาเนียนๆ
+        gsap.from(target, { opacity: 0, y: 20, duration: 0.5 });
+    }
+    updateProgress();
+}
+
+function updateProgress() {
+    const progress = document.getElementById("progressBar");
+    if (!progress) return;
+    const width = (currentStep / 4) * 100; // ปรับเหลือ 4 สเต็ปหลักก่อนไปหน้าตั๋วแยก
+    progress.style.width = `${width}%`;
+}
+
+/* =======================================================
+STEP INTERACTION LOGIC
+======================================================= */
+function acceptInvite() {
+    state.accepted = true;
+    saveState();
+    playMusic();
+    animateOut("step1", () => {
+        showStep(2);
+    });
+}
+
+function declineInvite() {
+    showLuxuryModal("Don't worry, my dear is paying for everything 😉");
+}
+
+function initCalendar() {
+    const input = document.getElementById("datePicker");
+    if (!input) return;
+    flatpickr(input, {
+        minDate: "today",
+        dateFormat: "d F Y",
+        disableMobile: true
+    });
+}
+
+function saveDateAndContinue() {
+    const input = document.getElementById("datePicker");
+    if (!input || !input.value) {
+        alert("กรุณาเลือกวันเดทก่อนนะคะคุณแฟน ♥");
+        return;
+    }
+    state.selectedDate = input.value;
+    saveState();
+    animateOut("step2", () => {
+        showStep(3);
+    });
+}
+
+function selectFood(card, value) {
+    document.querySelectorAll(".food-card").forEach(el => {
+        el.classList.remove("active");
+    });
+    card.classList.add("active");
+    state.foodCategory = value;
+    saveState();
+}
+
+function saveRestaurantAndContinue() {
+    if (!state.foodCategory) {
+        alert("กรุณาเลือกประเภทอาหารก่อนนะคะ ♥");
+        return;
+    }
+    const restaurantName = document.getElementById("restaurantName");
+    const restaurantUrl = document.getElementById("restaurantUrl");
+
+    state.restaurantName = restaurantName?.value || "";
+    state.restaurantUrl = restaurantUrl?.value || "";
+    saveState();
+
+    animateOut("step3", () => {
+        showStep(4);
+    });
+}
+
+const coupons = [
+    "มื้อนี้เค้าขอเป็นเจ้ามือดูแลเธอเอง 💳",
+    "บริการรถรับส่งส่วนตัวถึงหน้าบ้านระดับ VIP 🚗",
+    "ตามใจเธอทุกอย่างในเดทนี้ 1 วันเต็ม 👑"
+];
+
+function openEnvelope() {
+    if (state.coupon) return; // ป้องกันสุ่มซ้ำ
+    const random = Math.floor(Math.random() * coupons.length);
+    state.coupon = coupons[random];
+    saveState();
+
+    const result = document.getElementById("couponResult");
+    if (result) {
+        result.querySelector(".coupon-text").innerText = state.coupon;
+        result.classList.remove("hidden");
+        result.style.display = "block";
+        gsap.from(result, { scale: 0, opacity: 0, duration: 0.7 });
+    }
+}
+
+function generateTicketId() {
+    const random = Math.floor(1000 + Math.random() * 9000);
+    return `DMD-${new Date().getFullYear()}-${random}`;
+}
+
+function continueToTicket() {
+    if (!state.coupon) {
+        alert("กรุณาจิ้มเปิดซองจดหมายเพื่อสุ่มรับสิทธิ์พิเศษก่อนนะ ❤️");
+        return;
+    }
+    if (!state.ticketId) state.ticketId = generateTicketId();
+    if (!state.createdAt) state.createdAt = new Date().toLocaleString("th-TH");
+    saveState();
+
+    animateOut("step4", () => {
+        // ดีดเปลี่ยนหน้าไปไฟล์ตั๋วคอนเฟิร์มตามลอจิกที่คุณวางไว้
+        window.location.href = "ticket.html";
+    });
+}
+
+/* =======================================================
+UTILITIES & SYSTEM WIDGETS
+======================================================= */
+function playMusic() {
+    const audio = document.getElementById("bgMusic");
+    if (!audio) return;
+    audio.volume = 0.3;
+    audio.play().catch(() => console.log("Autoplay blocked by browser policy"));
+}
+
+function showLuxuryModal(message) {
+    const modal = document.getElementById("luxuryModal");
+    const content = document.getElementById("modalMessage");
+    if (!modal) { alert(message); return; }
+    content.innerHTML = message;
+    modal.classList.remove("hidden");
+    modal.style.display = "flex";
+}
+
+function closeModal() {
+    const modal = document.getElementById("luxuryModal");
+    if (modal) { modal.classList.add("hidden"); modal.style.display = "none"; }
+}
+
+function animateOut(id, callback) {
+    const element = document.getElementById(id);
+    if (!element) { callback(); return; }
+    gsap.to(element, { opacity: 0, y: -20, duration: 0.4, onComplete: callback });
+}
+
+// เริ่มต้นรันระบบเมื่อหน้าโหลดเสร็จ
+document.addEventListener("DOMContentLoaded", () => {
+    loadState();
+    initCalendar();
+    showStep(1);
+});
