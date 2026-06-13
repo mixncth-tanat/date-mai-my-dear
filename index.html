@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Date-Mai-My-Dear | Luxury Edition</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Flatpickr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- html2canvas -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+
+        :root{
+            --burgundy:#5B0E2D;
+            --navy:#0E1A2B;
+            --gold:#D4AF37;
+            --champagne:#F6E7E1;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background:
+            radial-gradient(circle at top,#5B0E2D,#0E1A2B);
+            min-height:100vh;
+            overflow-x:hidden;
+        }
+
+        .font-luxury{
+            font-family:'Playfair Display',serif;
+        }
+
+        .glass{
+            backdrop-filter: blur(20px);
+            background: rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.1);
+        }
+
+        .gold-text{
+            color:var(--gold);
+        }
+
+        .gold-border{
+            border:1px solid rgba(212,175,55,.4);
+        }
+
+        .hidden-step{
+            display:none;
+        }
+
+        .progress-bar{
+            transition:.4s;
+        }
+
+        .luxury-button{
+            transition:.3s;
+        }
+
+        .luxury-button:hover{
+            transform:translateY(-2px);
+        }
+
+        .ticket-shadow{
+            box-shadow:
+            0 0 30px rgba(212,175,55,.15);
+        }
+
+    </style>
+</head>
+
+<body class="text-white">
+
+<!-- Piano Music -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f5f72d8cb.mp3?filename=romantic-piano-112194.mp3" type="audio/mpeg">
+</audio>
+
+<div class="max-w-md mx-auto px-5 py-8">
+
+    <!-- Monogram -->
+
+    <div class="text-center mb-6">
+        <div class="font-luxury text-4xl gold-text">
+            M ♥ P
+        </div>
+
+        <p class="text-sm text-gray-300 mt-2">
+            Date-Mai-My-Dear
+        </p>
+    </div>
+
+    <!-- Progress -->
+
+    <div class="mb-8">
+
+        <div class="flex justify-between text-xs mb-2 text-gray-300">
+            <span>RSVP</span>
+            <span>Date</span>
+            <span>Dining</span>
+            <span>Gift</span>
+            <span>Ticket</span>
+        </div>
+
+        <div class="h-2 rounded-full bg-white/10">
+
+            <div
+                id="progressBar"
+                class="progress-bar h-2 rounded-full bg-yellow-400"
+                style="width:20%">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- STEP 1 -->
+
+    <section id="step1">
+
+        <div class="glass rounded-3xl p-8 text-center">
+
+            <p class="gold-text uppercase tracking-[5px] text-xs mb-4">
+                Exclusive Invitation
+            </p>
+
+            <h1 class="font-luxury text-4xl mb-4">
+                You're Invited
+            </h1>
+
+            <p class="text-gray-200 leading-relaxed">
+                มายเดียร์ขอเรียนเชิญคุณแฟน
+                ไปออกเดทด้วยกันในค่ำคืนสุดพิเศษ
+            </p>
+
+            <div class="mt-8 space-y-3">
+
+                <button
+                    onclick="acceptInvite()"
+                    class="luxury-button w-full py-4 rounded-2xl bg-yellow-400 text-black font-semibold">
+
+                    ไปสิคะมายเดียร์ ตื่นเต้นแล้วนะ 🥰
+
+                </button>
+
+                <button
+                    onclick="declineInvite()"
+                    class="luxury-button w-full py-4 rounded-2xl border border-white/20">
+
+                    ติดตังค์ไว้ก่อนนะเธอ 🥺
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+const state = {
+    accepted:false,
+    selectedDate:'',
+    foodCategory:'',
+    restaurantName:'',
+    restaurantUrl:'',
+    coupon:'',
+    ticketId:''
+};
+
+function saveState(){
+    localStorage.setItem(
+        'dateMaiMyDear',
+        JSON.stringify(state)
+    );
+}
+
+function acceptInvite(){
+
+    state.accepted = true;
+
+    saveState();
+
+    const music =
+        document.getElementById('bgMusic');
+
+    music.play().catch(()=>{});
+
+    gsap.to("#step1",{
+        opacity:0,
+        y:-20,
+        duration:.4,
+        onComplete:()=>{
+            window.location.href =
+            "date.html";
+        }
+    });
+}
+
+function declineInvite(){
+
+    alert(
+        "Don't worry, my dear is paying for everything 😉"
+    );
+
+}
+
+gsap.from("#step1",{
+    opacity:0,
+    y:30,
+    duration:1
+});
+
+</script>
+
+</body>
+</html>
