@@ -1,237 +1,117 @@
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Date-Mai-My-Dear | Luxury Edition</title>
 
-    <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-
-    <!-- Flatpickr -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
-    <!-- html2canvas -->
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-
-    <!-- QR Code -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-    <style>
-
-        :root{
-            --burgundy:#5B0E2D;
-            --navy:#0E1A2B;
-            --gold:#D4AF37;
-            --champagne:#F6E7E1;
-        }
-
-        body{
-            font-family:'Inter',sans-serif;
-            background:
-            radial-gradient(circle at top,#5B0E2D,#0E1A2B);
-            min-height:100vh;
-            overflow-x:hidden;
-        }
-
-        .font-luxury{
-            font-family:'Playfair Display',serif;
-        }
-
-        .glass{
-            backdrop-filter: blur(20px);
-            background: rgba(255,255,255,0.08);
-            border:1px solid rgba(255,255,255,0.1);
-        }
-
-        .gold-text{
-            color:var(--gold);
-        }
-
-        .gold-border{
-            border:1px solid rgba(212,175,55,.4);
-        }
-
-        .hidden-step{
-            display:none;
-        }
-
-        .progress-bar{
-            transition:.4s;
-        }
-
-        .luxury-button{
-            transition:.3s;
-        }
-
-        .luxury-button:hover{
-            transform:translateY(-2px);
-        }
-
-        .ticket-shadow{
-            box-shadow:
-            0 0 30px rgba(212,175,55,.15);
-        }
-
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body class="text-white">
 
-<!-- Piano Music -->
-<audio id="bgMusic" loop>
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f5f72d8cb.mp3?filename=romantic-piano-112194.mp3" type="audio/mpeg">
-</audio>
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f5f72d8cb.mp3?filename=romantic-piano-112194.mp3" type="audio/mpeg">
+    </audio>
 
-<div class="max-w-md mx-auto px-5 py-8">
-
-    <!-- Monogram -->
-
-    <div class="text-center mb-6">
-        <div class="font-luxury text-4xl gold-text">
-            M ♥ P
+    <div class="container-luxury">
+        <div class="monogram">
+            <div class="monogram-title font-luxury">M ♥ P</div>
+            <p class="monogram-sub">Date-Mai-My-Dear</p>
         </div>
 
-        <p class="text-sm text-gray-300 mt-2">
-            Date-Mai-My-Dear
-        </p>
-    </div>
-
-    <!-- Progress -->
-
-    <div class="mb-8">
-
-        <div class="flex justify-between text-xs mb-2 text-gray-300">
-            <span>RSVP</span>
-            <span>Date</span>
-            <span>Dining</span>
-            <span>Gift</span>
-            <span>Ticket</span>
-        </div>
-
-        <div class="h-2 rounded-full bg-white/10">
-
-            <div
-                id="progressBar"
-                class="progress-bar h-2 rounded-full bg-yellow-400"
-                style="width:20%">
+        <div class="progress-wrapper">
+            <div class="progress-header">
+                <span>RSVP</span>
+                <span>Date</span>
+                <span>Dining</span>
+                <span>Gift</span>
             </div>
-
+            <div class="progress-bg">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
         </div>
-    </div>
 
-    <!-- STEP 1 -->
-
-    <section id="step1">
-
-        <div class="glass rounded-3xl p-8 text-center">
-
-            <p class="gold-text uppercase tracking-[5px] text-xs mb-4">
-                Exclusive Invitation
-            </p>
-
-            <h1 class="font-luxury text-4xl mb-4">
-                You're Invited
-            </h1>
-
-            <p class="text-gray-200 leading-relaxed">
-                มายเดียร์ขอเรียนเชิญคุณแฟน
-                ไปออกเดทด้วยกันในค่ำคืนสุดพิเศษ
-            </p>
-
+        <section id="step1" class="wizard-step glass-card text-center">
+            <p class="luxury-eyebrow">Exclusive Invitation</p>
+            <h1 class="luxury-title font-luxury">You're Invited</h1>
+            <p class="luxury-description">มายเดียร์ขอเรียนเชิญคุณแฟน ไปออกเดทด้วยกันในค่ำคืนสุดพิเศษ</p>
             <div class="mt-8 space-y-3">
+                <button onclick="acceptInvite()" class="btn btn-gold">ไปสิคะมายเดียร์ ตื่นเต้นแล้วนะ 🥰</button>
+                <button onclick="declineInvite()" class="btn btn-outline">ติดตังค์ไว้ก่อนนะเธอ 🥺</button>
+            </div>
+        </section>
 
-                <button
-                    onclick="acceptInvite()"
-                    class="luxury-button w-full py-4 rounded-2xl bg-yellow-400 text-black font-semibold">
+        <section id="step2" class="wizard-step glass-card text-center hidden-step">
+            <p class="luxury-eyebrow">Step 2</p>
+            <h2 class="luxury-title font-luxury">Select Date</h2>
+            <p class="luxury-description mb-6">เลือกวันที่คุณแฟนสะดวกที่สุดได้เลยค่ะ</p>
+            <input type="text" id="datePicker" class="date-input text-center font-semibold text-lg" placeholder="คลิกเพื่อเลือกวันเดท 📅">
+            <button onclick="saveDateAndContinue()" class="btn btn-gold mt-6">เลือกประเภทอาหารต่อ →</button>
+        </section>
 
-                    ไปสิคะมายเดียร์ ตื่นเต้นแล้วนะ 🥰
-
-                </button>
-
-                <button
-                    onclick="declineInvite()"
-                    class="luxury-button w-full py-4 rounded-2xl border border-white/20">
-
-                    ติดตังค์ไว้ก่อนนะเธอ 🥺
-
-                </button>
-
+        <section id="step3" class="wizard-step glass-card hidden-step">
+            <p class="luxury-eyebrow text-center">Step 3</p>
+            <h2 class="luxury-title font-luxury text-center">Dining Experience</h2>
+            <p class="luxury-description text-center mb-4">อยากทานแนวไหนเลือกได้ตามใจชอบเลยนะ</p>
+            
+            <div class="food-grid text-black">
+                <div class="food-card" onclick="selectFood(this, 'Fine Dining ✨')"><span class="food-card-title text-white">Fine Dining ✨</span></div>
+                <div class="food-card" onclick="selectFood(this, 'Rooftop Bar 🥂')"><span class="food-card-title text-white">Rooftop Bar 🥂</span></div>
+                <div class="food-card" onclick="selectFood(this, 'Premium Omakase 🍣')"><span class="food-card-title text-white">Premium Omakase 🍣</span></div>
+                <div class="food-card" onclick="selectFood(this, 'Italian Premium 🍝')"><span class="food-card-title text-white">Italian Premium 🍝</span></div>
+                <div class="food-card" onclick="selectFood(this, 'Shabu Lover 🍲')"><span class="food-card-title text-white">Shabu Lover 🍲</span></div>
             </div>
 
+            <div class="form-group mt-6">
+                <label class="form-label">ระบุชื่อร้านอาหารที่อยากไป (ถ้ามี)</label>
+                <input type="text" id="restaurantName" class="form-input" placeholder="เช่น Sushi Masato">
+            </div>
+            <div class="form-group">
+                <label class="form-label">แปะลิงก์ร้าน (ถ้ามี)</label>
+                <input type="text" id="restaurantUrl" class="form-input" placeholder="https://instagram.com/...">
+            </div>
+            <button onclick="saveRestaurantAndContinue()" class="btn btn-gold mt-6">ไปรับของขวัญพิเศษกัน →</button>
+        </section>
+
+        <section id="step4" class="wizard-step glass-card text-center hidden-step">
+            <p class="luxury-eyebrow">Step 4</p>
+            <h2 class="luxury-title font-luxury">Your Special Gift</h2>
+            <p class="luxury-description">มีของขวัญสายเปย์มาให้สุ่มอ้อนด้วย จิ้มเปิดซองจดหมายทองคำได้เลยค่ะ</p>
+            
+            <div class="envelope-wrapper">
+                <div class="envelope" onclick="openEnvelope()">
+                    <div class="envelope-body"></div>
+                    <div class="envelope-seal">♥</div>
+                </div>
+            </div>
+
+            <div id="couponResult" class="coupon-box hidden">
+                <p class="coupon-text font-semibold text-yellow-400"></p>
+            </div>
+
+            <button onclick="continueToTicket()" class="btn btn-gold mt-6">ออกตั๋วเดทกันเลย! ✨</button>
+        </section>
+    </div>
+
+    <div id="luxuryModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-6">
+        <div class="glass-card text-center max-w-sm w-full p-8 border border-yellow-500/40">
+            <p id="modalMessage" class="text-lg leading-relaxed text-yellow-400 font-medium mb-6"></p>
+            <button onclick="closeModal()" class="btn btn-gold w-32 py-2">รับทราบค่ะ ♥</button>
         </div>
+    </div>
 
-    </section>
-
-</div>
-
-<script>
-
-const state = {
-    accepted:false,
-    selectedDate:'',
-    foodCategory:'',
-    restaurantName:'',
-    restaurantUrl:'',
-    coupon:'',
-    ticketId:''
-};
-
-function saveState(){
-    localStorage.setItem(
-        'dateMaiMyDear',
-        JSON.stringify(state)
-    );
-}
-
-function acceptInvite(){
-
-    state.accepted = true;
-
-    saveState();
-
-    const music =
-        document.getElementById('bgMusic');
-
-    music.play().catch(()=>{});
-
-    gsap.to("#step1",{
-        opacity:0,
-        y:-20,
-        duration:.4,
-        onComplete:()=>{
-            window.location.href =
-            "date.html";
-        }
-    });
-}
-
-function declineInvite(){
-
-    alert(
-        "Don't worry, my dear is paying for everything 😉"
-    );
-
-}
-
-gsap.from("#step1",{
-    opacity:0,
-    y:30,
-    duration:1
-});
-
-</script>
-
+    <script src="app.js"></script>
 </body>
 </html>
